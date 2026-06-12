@@ -1,149 +1,118 @@
-# CalTrack AI
+# CalTrack AI — AI-Powered Nutrition & Habit Tracker
 
-AI-powered calorie tracker. Snap a photo of your meal, get instant nutritional breakdowns, and build healthy habits with streak tracking.
+![CalTrack AI Banner](./screenshotss/caltrack_ai_banner.png)
 
-![React Native](https://img.shields.io/badge/React_Native-0.83.4-61DAFB)
-![Expo](https://img.shields.io/badge/Expo-~55.0-000020)
-![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E)
-![TypeScript](https://img.shields.io/badge/TypeScript-~5.9-3178C6)
+An elegant, premium mobile and web ecosystem for automated nutrition tracking. Snap a photo of your meal, get a full itemized macro breakdown via Google Gemini, and build healthy logging habits with streaks and interactive metrics.
 
 ---
 
-## Features
+## 🚀 Key Features
 
-- **AI Food Recognition** — Camera or gallery upload → instant calorie, protein, carbs, and fat breakdown
-- **Daily Food Diary** — Breakfast, Lunch, Dinner, Snack timeline with add/edit/delete
-- **Animated Macro Rings** — Live SVG progress visualization for daily macro targets
-- **Weekly Analytics** — Custom stacked bar charts for historical calorie and macro trends
-- **Streak Tracking** — Daily logging habit loop with flame milestones
-- **Smart Reminders** — Browser notifications to log meals at breakfast, lunch, and dinner times
-- **Daily Reflection** — Journal mood and energy levels relative to food intake
-- **BMR Calculator** — Mifflin-St Jeor equation with TDEE and goal-based targets (Lose / Maintain / Build)
-- **Premium Subscription** — Unlimited AI scans, exports, advanced goals (RevenueCat gated)
+* **📷 AI Food Recognition & Vision Plates** — Upload or snap a photo of any meal to get an instant, itemized breakdown of calories, protein, carbs, fat, fiber, sugar, sodium, and cholesterol, complete with AI confidence scores and nutrition tips.
+* **🌀 Animated Macro Rings** — Beautiful, real-time SVG progress visualization rings for daily targets (Protein, Carbs, Fats) with micro-animations.
+* **🎛️ Mifflin-St Jeor Biometric Calculator** — Interactive onboarding wizard that calculates BMR, TDEE, and daily macro ratios based on user age, gender, height, weight, activity level, and targets (Deficit, Maintenance, Surplus).
+* **🔒 Passwordless Gmail OTP Auth** — Secure email sign-in with built-in email normalization (strips '+' and '.' alias variations) and anti-brute force client lockout.
+* **📊 Weekly Stacked Analytics** — Custom interactive stacked bar charts showing macro and calorie intake histories.
+* **🔥 Consistency Streak Tracker** — Daily logging accountability loop with progressive milestones and visual indicator badges.
 
 ---
 
-## Screens
+## 📱 App Showcase
 
-| Screen | Description |
+| Welcome Screen | OTP Authentication | Biometric Onboarding |
+|:---:|:---:|:---:|
+| <img src="./screenshotss/Splash%20screen.png" width="220" alt="Splash Screen" /> | <img src="./screenshotss/log%20in.png" width="220" alt="Login OTP Screen" /> | <img src="./screenshotss/User%20Activity.png" width="220" alt="Activity Selection" /> |
+
+| User Goals | Dashboard & Macro Rings | Camera Scan |
+|:---:|:---:|:---:|
+| <img src="./screenshotss/User%20Goal.png" width="220" alt="Goal Setup" /> | <img src="./screenshotss/Dashboard.png" width="220" alt="Dashboard View" /> | <img src="./screenshotss/AI%20scan%20with%20camera.png" width="220" alt="Camera View" /> |
+
+| AI Meal Analysis | Weekly Analytics | Profile & Settings |
+|:---:|:---:|:---:|
+| <img src="./screenshotss/AI%20Analysis.png" width="220" alt="AI Scan Breakdown" /> | <img src="./screenshotss/Stats.png" width="220" alt="Stacked Bar Analytics" /> | <img src="./screenshotss/User%20Profile.png" width="220" alt="Biometric Profile" /> |
+
+---
+
+## 🛠️ Technology Stack
+
+| Platform / Layer | Technologies Used |
 |---|---|
-| **Splash** | Brand intro with dev bypass |
-| **Login / Signup** | Supabase OAuth + OTP |
-| **Onboarding** | 4-step wizard: age, gender, weight, height, goal, activity level |
-| **Dashboard** | Macro rings, calorie dial, meal timeline, water tracker, streak badge |
-| **Camera** | Live webcam or file upload for food scanning |
-| **AI Result** | Nutritional breakdown with confidence scores and coaching tips |
-| **Diary** | Meal timeline by time slot with date navigation |
-| **Analytics** | Weekly charts, weight trends, averages |
-| **Profile / Settings** | Edit biometrics, toggle reminders, streak tools |
-| **Premium** | Subscription tiers and upgrade CTA |
+| **Mobile Client** | React Native, Expo SDK ~55, TypeScript, Expo Router |
+| **Styling & Theme** | Tailwind CSS (Nativewind), Custom Dark Theme |
+| **State & Data** | TanStack React Query, React Context, Axios |
+| **Animations** | React Native Reanimated, React Native SVG |
+| **API Proxy** | Express.js, TypeScript, GoogleGenAI (Gemini 3.5 Flash) |
+| **Database & Auth** | Supabase, PostgreSQL, Row Level Security (RLS) |
+| **Infrastructure** | RevenueCat (Billing), PostHog (Analytics), Sentry (Monitoring) |
 
 ---
 
-## Tech Stack
+## 📂 Project Structure
 
-| Layer | Package |
-|---|---|
-| Framework | Expo SDK ~55 |
-| Runtime | React Native 0.83.4 |
-| Language | TypeScript ~5.9 |
-| Styling | Tailwind CSS (nativewind) |
-| Auth + DB | Supabase |
-| Data Fetching | TanStack React Query |
-| Subscriptions | RevenueCat |
-| Error Tracking | Sentry |
-| Analytics | PostHog |
-| Animations | react-native-reanimated |
-| SVG | react-native-svg |
-| Icons | lucide-react-native |
+```
+├── calorie-ai-tracker/      # Web Client & API Proxy (Express)
+│   ├── src/                 # React Vite Code
+│   ├── server.ts            # Express server (Gemini API routes)
+│   └── package.json
+│
+├── template-mobile/         # Mobile App Workspace (Expo)
+│   ├── app/                 # Expo Router App (Tabs, Auth, Onboarding)
+│   ├── components/          # Reusable Native UI & Macro Rings
+│   ├── contexts/            # React Auth, Toast, Onboarding contexts
+│   └── package.json
+│
+├── screenshotss/            # Repository visual resources & screenshots
+├── supabase_schema.sql      # Database configuration & triggers
+└── README.md                # Project documentation
+```
 
 ---
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
-
 - Node.js 20 LTS
-- Expo CLI: `npm install -g expo-cli`
-- Supabase CLI
-- Docker Desktop (for local Supabase)
+- Supabase CLI & Docker (or a cloud Supabase project)
 
-### Installation
-
+### 1. Backend & Web Client Configuration
 ```bash
-# Install dependencies
+# Navigate to backend directory
+cd calorie-ai-tracker
+
+# Install packages
 npm install
 
-# Start Supabase locally
-supabase start
-supabase db reset
+# Configure environments (.env file)
+# GEMINI_API_KEY=your_key_here
 
-# Run the app
+# Run backend (Port 3000)
+npm run dev
+```
+
+### 2. Mobile Client Configuration
+```bash
+# Navigate to mobile directory
+cd template-mobile
+
+# Install packages
+npm install --legacy-peer-deps
+
+# Start Metro Bundler
 npx expo start
 ```
-
-Press `a` for Android emulator, `i` for iOS simulator, or scan the QR code with Expo Go.
-
----
-
-## Project Structure
-
-```
-src/
-  components/
-    ui/              # Reusable UI primitives
-    MacroRings.tsx   # Animated SVG macro progress
-    Onboarding.tsx   # 4-step onboarding wizard
-    Scanner.tsx      # Camera + AI analysis
-    SearchFood.tsx   # Food search and logging
-    HistoryStats.tsx # Weekly analytics
-    Subscription.tsx # Premium paywall
-    ProfileSettings.tsx
-  App.tsx            # Root app with navigation
-  types.ts           # TypeScript interfaces
-  data/
-    foodDatabase.ts  # Search corpus
-    mockData.ts      # Placeholder data
-
-docs/
-  product-spec.md    # Feature and screen specs
-  database-plan.md   # Supabase schema design
-  master_prompt.md   # Original build prompt
-  cal-ai-migration-plan.md
-
-ai-logs/
-  full-AI-USER-conversation.md
-```
+*Press `a` for Android emulator, `i` for iOS simulator, or scan the Metro QR code inside the Expo Go app.*
 
 ---
 
-## Database Schema
+## 🔒 Database Schema (Supabase PostgreSQL)
 
-Core Supabase tables:
-
-| Table | Purpose |
-|---|---|
-| `profiles` | User biometrics, BMR, targets, streaks |
-| `meals` | Meal entries by type and date |
-| `meal_items` | Individual food items with macros |
-| `daily_logs` | Hydration and weight per day |
-| `foods` | Searchable food corpus (500+ items) |
-
-All tables have Row Level Security (RLS) enabled. See `docs/database-plan.md` for full schema.
+The backend runs on PostgreSQL with Row Level Security enabled. Key structures:
+* **`profiles`**: User biometric records. Integrates automatically with `auth.users` via triggers upon email signups.
+* **`daily_logs`**: Performance-optimized cached aggregates of calories, macros, and water intake records.
+* **`meals`**: Logged meal categories (Breakfast, Lunch, Dinner, Snack).
+* **`meal_items`**: Portion sizes (in grams), macros, calories, and AI confidence estimates.
 
 ---
 
-## Scripts
-
-```bash
-npm run typecheck   # TypeScript validation
-npm test            # Run test suite
-npx expo start      # Development server
-supabase db reset   # Reset local database
-```
-
----
-
-## License
-
-MIT
+## 📜 License
+This project is licensed under the MIT License.

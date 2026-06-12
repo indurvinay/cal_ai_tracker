@@ -19,3 +19,5 @@ dist/
 web-build/
 .env.local
 .env
+interview_prep.md
+
